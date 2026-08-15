@@ -12,15 +12,44 @@ class ExpenseManager:
 
         x = Expense(id,amount,category,date,payment)
         self.expenses.append(x)
+
     def view_expense(self):
-        n = len(self.expenses)
-        for i in range(n):
+        for expense in self.expenses:
             print("=====================================")
-            print(self.expenses[i])
-    def edit_expense():
-        pass
-    def delete_expense():
-        pass
+            print(expense)
+    
+    def edit_expense(self):
+        found = False
+        paymentidentifier = int(input("Enter ID of the Transcation You want to Edit: \n"))
+        for expense in self.expenses:
+            if expense.expense_id == paymentidentifier:
+                found = True
+                print("Which Option Do You Want To Edit? \n 1.Amount \n 2.Category \n 3.Date \n 4.Payment Method ")
+                choice = int(input("Enter Your Choice: \n"))
+                if choice == 1:
+                    expense.amount = (int(input("Enter New Ammount: \n")))
+                    print("Amount Successfully Edited")
+                elif choice == 2:
+                    expense.category = input("Enter new Category: \n")
+                    print("Category Updated")
+                elif choice == 3:
+                    expense.date = input("Enter new Date: \n")
+                    print("Date Updated Successfully")
+                elif choice == 4 :
+                    expense.payment = input("Enter new Payment Method: \n")
+                    print("Payment Method Updated")
+                else:
+                    print("Invalid Choice")
+        if found == False :
+             print("Invalid ID")
+
+    
+    def delete_expense(self):
+        paymentidentifier = int(input("Enter ID for The Payment: \n"))
+        for expense in self.expenses:
+            if expense.expense_id == paymentidentifier :
+                self.expenses.remove(expense)
+
     def search_expense():
         pass
     def filter_expense():
