@@ -19,11 +19,11 @@ class ExpenseManager:
             print(expense)
     
     def edit_expense(self):
-        found = False
+        IsFound = False
         paymentidentifier = int(input("Enter ID of the Transcation You want to Edit: \n"))
         for expense in self.expenses:
             if expense.expense_id == paymentidentifier:
-                found = True
+                IsFound = True
                 print("Which Option Do You Want To Edit? \n 1.Amount \n 2.Category \n 3.Date \n 4.Payment Method ")
                 choice = int(input("Enter Your Choice: \n"))
                 if choice == 1:
@@ -40,7 +40,7 @@ class ExpenseManager:
                     print("Payment Method Updated")
                 else:
                     print("Invalid Choice")
-        if found == False :
+        if IsFound == False :
              print("Invalid ID")
 
     
@@ -50,8 +50,19 @@ class ExpenseManager:
             if expense.expense_id == paymentidentifier :
                 self.expenses.remove(expense)
 
-    def search_expense():
-        pass
-    def filter_expense():
-        pass
+    def search_expense(self):
+        isFound = False
+        paymentidentifier = int(input("Enter ID for The Payment: \n"))       
+        for expense in self.expenses:
+            if expense.expense_id == paymentidentifier:
+                isFound = True
+                print(expense)
+        if isFound == False:
+            print("ID not Found")
+        
+    def filter_expense(self):
+        category_identifier = input("Enter Your Category: ")
+        for expense in self.expenses:
+            if category_identifier == expense.category:
+                print(expense)
 

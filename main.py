@@ -13,6 +13,7 @@ while True :
     print('2.   View Expense                   ')
     print("3.   Delete Expense                 ")
     print("4.   Edit Expense                   ")
+    print("5.   Find Expense                   ")
     print("====================================")
 
     choice = int(input("Enter Your Choice: \n"))
@@ -25,5 +26,7 @@ while True :
         Manager.delete_expense()
     elif choice == 4:
         Manager.edit_expense()
+    elif choice == 5:
+        Manager.search_expense()
     elif choice == 0:
         sys.exit()
