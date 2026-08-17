@@ -4,6 +4,7 @@ import sys
 
 
 Manager = ExpenseManager()
+Manager.load_data()
 
 
 while True :
@@ -20,6 +21,7 @@ while True :
 
     if choice == 1:
         Manager.add_expense()
+        Manager.save_data()
     elif choice == 2:
         Manager.view_expense()
     elif choice == 3:

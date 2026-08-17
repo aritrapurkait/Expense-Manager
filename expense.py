@@ -8,3 +8,10 @@ class Expense:
 
     def __str__(self):
         return f" ID: {self.expense_id} \n Amount: {self.amount} \n Category: {self.category} \n Date: {self.date} \n Payment Method: {self.payment} "
+
+    def to_dict(self):
+        return {"ID": self.expense_id, "amount" : self.amount, "category":self.category,"date":self.date,"paymentmethod":self.payment }
+
+    @classmethod
+    def from_dict(cls,data):
+         return cls(data["ID"],data["amount"],data["category"],data["date"],data["paymentmethod"])

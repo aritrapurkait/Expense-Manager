@@ -1,8 +1,12 @@
 from expense import Expense
+import storage
+from storage import Storage
 
 class ExpenseManager:
     def __init__(self):
         self.expenses = []
+        self.storage = Storage()
+
     def add_expense(self):
         id = int(input("Enter id: \n"))
         amount = int(input("Enter The amount : \n"))
@@ -14,6 +18,8 @@ class ExpenseManager:
         self.expenses.append(x)
 
     def view_expense(self):
+        if not self.expenses:
+            print("No Expesnse!")
         for expense in self.expenses:
             print("=====================================")
             print(expense)
@@ -65,4 +71,16 @@ class ExpenseManager:
         for expense in self.expenses:
             if category_identifier == expense.category:
                 print(expense)
+
+    def save_data(self):
+        db = []
+        for expense in self.expenses:
+            db.append(expense.to_dict())
+        self.storage.save_database(db)
+
+    def load_data(self):
+        db = self.storage.load_database()
+        for items in db:
+            self.expenses.append(Expense.from_dict(items))
+
 
