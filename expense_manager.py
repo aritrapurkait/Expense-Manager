@@ -67,10 +67,43 @@ class ExpenseManager:
             print("ID not Found")
         
     def filter_expense(self):
-        category_identifier = input("Enter Your Category: ")
-        for expense in self.expenses:
-            if category_identifier == expense.category:
-                print(expense)
+        option = int(input("Filter Based On? \n1.Category\n2.Payment Method\n3.Date\n4.Amount\nEnter Your Choice: "))
+
+        if option == 1:
+            category_identifier = input("Enter Your Category: ")
+            found = False
+            for expense in self.expenses:
+                       if (category_identifier).lower() == (expense.category).lower():
+                           print(expense)
+                           found = True
+            if not found :
+                print("Category not Found")        
+        elif option == 2:
+            payment_identifier = input("Payment Identifier: ")
+            for expense in self.expenses:
+                if (payment_identifier).lower() == (expense.payment).lower():
+                    print(expense)
+        elif option == 3 :
+            date_identifier = input("Enter Date in DD-MM-YY format: ")
+            for expense in self.expenses:
+                if date_identifier == expense.date:
+                    print(expense)
+        elif option == 4 :
+            amount_option = int(input("1.Less Than or Equal\n2.Greater Than or Equal\nEnter your choice: "))
+            amount = int(input("\nEnter Amount: "))
+            if amount_option == 1:
+                for expense in self.expenses:
+                    if expense.amount <= amount:
+                        print(expense)
+            elif amount_option == 2:
+                for expense in self.expenses:
+                    if expense.amount >= amount:
+                        print(expense)
+            else :
+                print("Invalid Choice! ")
+        else:
+            print("Invalid Choice! ")
+
 
     def save_data(self):
         db = []
