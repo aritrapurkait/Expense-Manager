@@ -19,10 +19,39 @@ class ExpenseManager:
 
     def view_expense(self):
         if not self.expenses:
-            print("No Expesnse!")
+            print("No Expenses!")
         for expense in self.expenses:
             print("=====================================")
             print(expense)
+
+    def expense_summary(self):
+        total_expense = 0 
+        total_spent = 0
+        avg_expense = 0.00
+        highest_expense = 0
+        lowest_expense = float("inf")
+
+
+        if not self.expenses:
+            print("No Expenses !")
+            return
+        else:
+            for expense in self.expenses:
+                total_expense += 1
+                total_spent += expense.amount
+                highest_expense = max(highest_expense,expense.amount)
+                lowest_expense = min(lowest_expense,expense.amount)
+
+        avg_expense = float(total_spent) / total_expense
+
+        print("EXPENSE SUMMARY".center(40, "="))
+        print(f"Total Expenses: {total_expense}")
+        print(f"Total Spent: ₹{total_spent}")
+        print(f"Average Expense: ₹{avg_expense:.2f}")
+        print(f"Highest Expense: ₹{highest_expense}")
+        print(f"Lowest Expense: ₹{lowest_expense}")
+        print("".center(40, "="))
+        return
     
     def edit_expense(self):
         IsFound = False
